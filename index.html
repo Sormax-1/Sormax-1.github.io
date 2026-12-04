@@ -667,17 +667,14 @@ footer{margin-top:70px;padding:28px 0 10px;display:flex;justify-content:space-be
   }
 
   // Page views: increment on load
-  fetchJSON("https://abacus.jasoncameron.dev/hit/sormax-1-cosmic/views")
+  fetchJSON("https://countapi.mileshilliard.com/api/v1/hit/cosmic-sormax-1-views")
     .then(function(d){ if (d && typeof d.value === "number") animateCount(viewEls, d.value); else setCount(viewEls, "—"); })
     .catch(function(){ setCount(viewEls, "—"); });
 
-  // Download launches: read current value (do not increment on load)
-  fetchJSON("https://abacus.jasoncameron.dev/get/sormax-1-cosmic/mod-downloads")
+  // Mod launches: read current value (do not increment on load)
+  fetchJSON("https://countapi.mileshilliard.com/api/v1/get/cosmic-sormax-1-mods")
     .then(function(d){ if (d && typeof d.value === "number") animateCount(dlEls, d.value); else setCount(dlEls, "0"); })
-    .catch(function(){
-      // key might not exist yet; show 0
-      setCount(dlEls, "0");
-    });
+    .catch(function(){ setCount(dlEls, "0"); });
 
   /* ===== LAUNCH SEQUENCE ===== */
   var overlay = document.getElementById("launchOverlay");
@@ -692,7 +689,7 @@ footer{margin-top:70px;padding:28px 0 10px;display:flex;justify-content:space-be
     launching = true;
 
     // increment download counter (fire and forget)
-    fetchJSON("https://abacus.jasoncameron.dev/hit/sormax-1-cosmic/mod-downloads")
+    fetchJSON("https://countapi.mileshilliard.com/api/v1/hit/cosmic-sormax-1-mods")
       .then(function(d){ if (d && typeof d.value === "number") setCount(dlEls, d.value); })
       .catch(function(){
         // optimistic local bump
